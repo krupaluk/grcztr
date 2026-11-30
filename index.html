@@ -965,7 +965,8 @@
                     'validation_suffix_equivalents',
                     'validation_character_equivalents',
                     'greek_to_latin',
-                    'diaeresis_chars'
+                    'diaeresis_chars',
+                    'standalone_rough_breathing_chars'
                 ];
                 if (requiredMappings.some(name => !loadedRules[name]) ||
                     !loadedRules.diphthong_vowel_variants ||
@@ -1456,6 +1457,23 @@
             while (i < text.length) {
                 const previousCharacter = [...text.slice(0, i)].pop();
                 const startsWord = !previousCharacter || !/[\p{L}\p{M}]/u.test(previousCharacter);
+                const standaloneRoughBreathing =
+                    rules.standalone_rough_breathing_chars.includes(text[i]);
+                if (startsWord && standaloneRoughBreathing) {
+                    const nextCharacter = text[i + 1];
+                    if (nextCharacter) {
+                        const mappedNext = rules.combined_characters[nextCharacter] ||
+                            rules.greek_to_latin[nextCharacter];
+                        if (mappedNext !== undefined) {
+                            result.push('H' + mappedNext.toLowerCase());
+                            i += 2;
+                            continue;
+                        }
+                    }
+                    result.push(nextCharacter === nextCharacter?.toUpperCase() ? 'H' : 'h');
+                    i++;
+                    continue;
+                }
                 if (startsWord) {
                     const specialWord = Object.keys(rules.special_word_transcriptions)
                         .find(word => text.startsWith(word, i) &&

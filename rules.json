@@ -100,6 +100,12 @@
   },
   "diphthong_acute_mark": "\u0301",
   "rough_breathing_mark": "\u0314",
+  "standalone_rough_breathing_chars": [
+    "\u1ffe",
+    "\u1fdd",
+    "\u1fde",
+    "\u1fdf"
+  ],
   "diphthong_accent_targets": {
     "a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "y": "ý", "j": "í"
   },
